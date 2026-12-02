@@ -1,0 +1,507 @@
+@font-face {
+  font-family: 'DeogonPrincess';
+  src: url('../fonts/DeogonPrincess.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.fleur-logo-kim {
+  font-family: 'DeogonPrincess', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.about .about-me p {
+  font-family: 'DeogonPrincess', sans-serif !important;
+  color: #111111 !important;     /* 완전히 또렷한 검은색 */
+  font-size: 16.5px !important;  /* 글자 크기 */
+  line-height: 1.7 !important;   /* 줄간격 */
+  letter-spacing: -0.02em !important; /* 자간 */
+  font-weight: 600 !important;   /* 두께 */
+  margin-bottom: 20px !important;
+}
+
+.fleur-logo-jung {
+  font-family: 'DeogonPrincess', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Fonts */
+:root {
+  --default-font: 'DeogonPrincess', sans-serif;
+  --heading-font: 'DeogonPrincess', sans-serif;
+  --nav-font: 'DeogonPrincess', sans-serif;
+}
+
+/* Global Colors */
+:root { 
+  --background-color: #ffffff;
+  --default-color: #4e4e4e;
+  --heading-color: #0a090f;
+  --accent-color: #0078ff;
+  --accent-color-kim: #f90a0a;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+}
+
+/* Nav Menu Colors */
+:root {
+  --nav-color: #ffffff;
+  --nav-hover-color: #ffffff;
+  --nav-mobile-background-color: #ffffff;
+  --nav-dropdown-background-color: #ffffff;
+  --nav-dropdown-color: #212529;
+  --nav-dropdown-hover-color: #0078ff;
+}
+
+/* Color Presets */
+.light-background {
+  --background-color: #f9f9f9;
+  --surface-color: #ffffff;
+}
+
+.dark-background {
+  --background-color: #060606;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #252525;
+  --contrast-color: #ffffff;
+}
+
+.accent-background {
+  --background-color: #0078ff;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --accent-color: #ffffff;
+  --surface-color: #3393ff;
+  --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: 'DeogonPrincess', sans-serif;
+  background-image: url(/assets/img/port-bg.png);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  font-family: 'DeogonPrincess', sans-serif;
+}
+
+/* PHP Email Form Messages */
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+
+@keyframes php-email-form-loading {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  --background-color: #000000;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 20px 0;
+  transition: all 0.5s;
+  z-index: 997;
+}
+
+.header .logo { line-height: 1; }
+.header .logo img { max-height: 32px; margin-right: 8px; }
+.header .logo h1 { font-size: 30px; margin: 0; font-weight: 700; color: var(--heading-color); }
+.scrolled .header { box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1); }
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+@media (min-width: 1200px) {
+  .navmenu { padding: 0; }
+  .navmenu ul { margin: 0; padding: 0; display: flex; list-style: none; align-items: center; }
+  .navmenu li { position: relative; }
+  .navmenu>ul>li { white-space: nowrap; padding: 15px 14px; }
+  .navmenu>ul>li:last-child { padding-right: 0; }
+  .navmenu a, .navmenu a:focus {
+    color: var(--nav-color);
+    font-size: 15px;
+    padding: 0 2px;
+    font-family: 'DeogonPrincess', sans-serif;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+    position: relative;
+  }
+  .navmenu a i, .navmenu a:focus i { font-size: 12px; line-height: 0; margin-left: 5px; transition: 0.3s; }
+  .navmenu>ul>li>a:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background-color: var(--nav-hover-color);
+    visibility: hidden;
+    width: 0px;
+    transition: all 0.3s ease-in-out 0s;
+  }
+  .navmenu a:hover:before, .navmenu li:hover>a:before, .navmenu .active:before { visibility: visible; width: 100%; }
+  .navmenu li:hover>a, .navmenu .active, .navmenu .active:focus { color: var(--nav-hover-color); }
+}
+
+@media (max-width: 1199px) {
+  .mobile-nav-toggle { color: var(--nav-color); font-size: 28px; line-height: 0; margin-right: 10px; cursor: pointer; transition: color 0.3s; }
+  .navmenu { padding: 0; z-index: 9997; }
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+  }
+  .navmenu a, .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: 'DeogonPrincess', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Footer & Preloader
+--------------------------------------------------------------*/
+.footer { color: var(--default-color); background-color: var(--background-color); font-size: 14px; padding: 40px 0; position: relative; }
+.footer .copyright p { margin-bottom: 0; }
+
+#preloader { position: fixed; inset: 0; z-index: 999999; overflow: hidden; background: var(--background-color); transition: all 0.6s ease-out; }
+#preloader:before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  border: 6px solid #ffffff;
+  border-color: var(--accent-color) transparent var(--accent-color) transparent;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: animate-preloader 1.5s linear infinite;
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color-kim);
+  width: 44px;
+  height: 44px;
+  transition: all 0.4s;
+}
+.scroll-top i { font-size: 24px; color: var(--contrast-color); line-height: 0; }
+.scroll-top:hover { background-color: color-mix(in srgb, var(--accent-color-kim), transparent 20%); color: var(--contrast-color); }
+.scroll-top.active { visibility: visible; opacity: 1; bottom: 15px; }
+
+/*--------------------------------------------------------------
+# Global Sections & Titles
+--------------------------------------------------------------*/
+section, .section { color: var(--default-color); background-color: var(--background-color); padding: 60px 0; scroll-margin-top: 92px; overflow: clip; }
+.section-title { text-align: center; padding-bottom: 60px; position: relative; }
+.section-title h2 { font-size: 32px; font-weight: 700; margin-bottom: 20px; padding-bottom: 20px; position: relative; }
+.section-title h2:after { content: ""; position: absolute; display: block; width: 50px; height: 3px; background: var(--accent-color); left: 0; right: 0; bottom: 0; margin: auto; }
+
+/* Hero Section */
+.hero { width: 100%; min-height: calc(100vh - 92px); position: relative; padding: 60px 0; display: flex; align-items: center; justify-content: center; }
+.hero img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.hero:before { content: ""; background: color-mix(in srgb, var(--background-color), transparent 30%); position: absolute; inset: 0; z-index: 2; }
+.hero .container { position: relative; z-index: 3; }
+.hero h2 { margin: 0; font-size: 64px; font-weight: 700; }
+.hero p { margin: 5px 0 0 0; font-size: 36px; font-weight: 600; }
+
+/* About Section */
+.about { position: relative; background: transparent !important; padding: 80px 0; }
+.about .container { background-color: var(--surface-color) !important; box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1); padding: 30px; position: relative; z-index: 2; }
+.about .skills-content h5 { font-size: 18px; font-weight: 700; margin: 30px 0 15px 0; }
+.about .progress { height: 36px; display: block; background: none; border-radius: 0; margin-top: 15px; }
+.about .progress .skill { color: var(--default-color); padding: 0; margin: 0 0 6px 0; text-transform: uppercase; display: block; font-weight: 600; font-family: 'DeogonPrincess', sans-serif; }
+.about .progress .skill .val { float: right; font-style: normal; }
+.about .progress-bar-wrap { background: color-mix(in srgb, var(--default-color), transparent 90%); height: 10px; }
+.about .progress-bar { width: 1px; height: 10px; transition: 0.9s; background-color: var(--accent-color); }
+.about .about-me h4 { font-size: 28px; position: relative; padding-bottom: 10px; margin-bottom: 30px; font-weight: 700; }
+.about .about-me h4:after { content: ""; position: absolute; display: block; width: 64px; height: 3px; background: var(--accent-color-kim); left: 0; bottom: 0; margin: auto; }
+
+/*--------------------------------------------------------------
+# Portfolio Section (조선풍 프레임 & 필터링 단일 통합)
+--------------------------------------------------------------*/
+.portfolio {
+  position: relative;
+  background: transparent !important;
+  min-height: 100vh;
+  padding: 80px 0;
+}
+
+.portfolio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0);
+  z-index: 1;
+}
+
+.portfolio .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 필터 버튼 (알약 디자인) */
+.portfolio .portfolio-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 40px auto;
+  gap: 10px;
+}
+
+.portfolio .portfolio-filters li {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 22px !important;
+  border-radius: 50px !important;
+  background: #f3f4f6 !important;
+  color: #444444 !important;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  white-space: nowrap;
+  display: inline-block !important;
+}
+
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  background: #0d6efc !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(13, 110, 252, 0.3);
+}
+
+/* 1. 전체 카드 틀 크기 지정 */
+.portfolio .portfolio-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: 220px !important;
+  overflow: hidden !important;
+  border-radius: 4px;
+  background-color: transparent !important;
+  margin-bottom: 20px;
+}
+
+/* 2. 썸네일 이미지를 프레임 안쪽 테두리에 딱 맞게 여백(6px) 축소 */
+.portfolio .portfolio-wrap a.preview-link {
+  position: absolute !important;
+  inset: 6px !important;
+  display: block !important;
+  z-index: 1 !important;
+}
+
+.portfolio .portfolio-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 2px !important;
+}
+
+/* 3. 프레임 이미지 (Frame2.png) */
+.portfolio .portfolio-wrap .portfolio-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: url('../img/Frame2.png') !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+  display: block !important;
+}
+
+/* 4. 재생 버튼 오버레이 (클릭이 썸네일 링크로 통과되도록 pointer-events: none) */
+.portfolio .portfolio-wrap .play-icon-overlay {
+  position: absolute !important;
+  inset: 6px !important;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+
+.portfolio .portfolio-wrap:hover .play-icon-overlay {
+  opacity: 1 !important;
+}
+
+.portfolio .portfolio-wrap .play-icon-overlay i {
+  font-size: 3.5rem !important;
+  color: #ffffff !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  transition: transform 0.3s ease;
+}
+
+.portfolio .portfolio-wrap:hover .play-icon-overlay i {
+  transform: scale(1.1);
+}
+
+.portfolio .portfolio-wrap iframe {
+  width: 100%;
+  height: 220px;
+  display: block;
+  border: 0;
+}
+
+/* Contact Section */
+.contact .info-wrap { background-color: var(--surface-color); box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1); padding: 30px; margin-bottom: 30px; }
+.contact .php-email-form { background-color: var(--surface-color); box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1); padding: 30px; }
+
+/* 전체 글꼴 덕온공주체 통일 보완 */
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, div,
+button, input, textarea, select,
+.btn, .badge, .navmenu a, .sitename {
+  font-family: 'DeogonPrincess', sans-serif !important;
+}
+
+/* ==========================================================
+   덕온공주체 가독성 보완 (본문 · 프로필 · 인용구 · 스킬명)
+   ========================================================== */
+.about .about-me p {
+  font-size: 19.5px !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0.01em !important;
+  margin-bottom: 20px !important;
+}
+
+/* 좌측 Name / Profile / Toolset / Contact 영역 */
+.about .col-md-7 p,
+.about .col-md-8 p {
+  font-size: 18.5px !important;
+  line-height: 1.75 !important;
+}
+
+/* 인용구 영역 */
+.about blockquote,
+.about .blockquote,
+.about .quote-box {
+  font-size: 19px !important;
+  line-height: 1.75 !important;
+}
+
+/* 좌측 Skills 항목명(롱폼, 쇼츠, 광고, 기획) 및 수치 */
+.about .progress .skill {
+  font-size: 17px !important;
+  line-height: 1.5 !important;
+}
+
+/* ==========================================================
+   Portfolio 섹션 안내 문구 크기 키우기
+   ========================================================== */
+.portfolio .section-title p,
+.section-title p {
+  font-size: 24px !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0 !important;
+}
