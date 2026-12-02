@@ -91,7 +91,7 @@ body {
   color: var(--default-color);
   background-color: var(--background-color);
   font-family: 'DeogonPrincess', sans-serif;
-  background-image: url(/assets/img/port-bg.png);
+  background-image: url('../img/port-bg.png');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
